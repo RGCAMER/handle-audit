@@ -1,5 +1,10 @@
 # handle-audit
 
+[![CI](https://github.com/RGCAMER/handle-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/RGCAMER/handle-audit/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/rgc-handle-audit.svg)](https://pypi.org/project/rgc-handle-audit/)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 **Pick a brand name before you build on it. One command checks a single username on 20 platforms and tells you where it is taken, where it is free, and where the site refused to answer.**
 
 ![handle-audit checking the name "teamtox" across 20 platforms](docs/demo.png)

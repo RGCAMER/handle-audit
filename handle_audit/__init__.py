@@ -1,6 +1,6 @@
 """handle-audit: check one username across many platforms."""
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 from .audit import audit, check, summarize  # noqa: F401
 from .classify import classify  # noqa: F401

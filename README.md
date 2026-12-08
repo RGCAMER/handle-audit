@@ -7,7 +7,7 @@
 
 **Pick a brand name before you build on it. One command checks a single username on 20 platforms and tells you where it is taken, where it is free, and where the site refused to answer.**
 
-![handle-audit checking the name "teamtox" across 20 platforms](docs/demo.png)
+![handle-audit checking the name "teamtox" across 20 platforms](https://raw.githubusercontent.com/RGCAMER/handle-audit/main/docs/demo.png)
 
 Python 3.9+ · zero dependencies · MIT · no account, no API keys
 

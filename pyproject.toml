@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rgc-handle-audit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Check one username across 20 platforms and see where it is taken, free, or unknown."
 readme = "README.md"
 requires-python = ">=3.9"

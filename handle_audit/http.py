@@ -17,7 +17,7 @@ import urllib.request
 import zlib
 from typing import Dict, List, Optional
 
-DEFAULT_USER_AGENT = "handle-audit/0.1 (+https://github.com/RGCAMER/handle-audit)"
+DEFAULT_USER_AGENT = "handle-audit/0.1.1 (+https://github.com/RGCAMER/handle-audit)"
 
 DEFAULT_HEADERS = (
     ("Accept", "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.8"),

@@ -1,0 +1,23 @@
+{
+  "platforms": [
+    {
+      "name": "hackernews",
+      "label": "Hacker News",
+      "url": "https://news.ycombinator.com/user?id={handle}",
+      "rules": [
+        {"status": 200, "body_contains": "No such user.", "verdict": "free", "reason": "Hacker News says there is no such user"},
+        {"status": 200, "body_contains": "karma", "verdict": "taken", "reason": "the user page shows karma"},
+        {"status": 404, "verdict": "free", "reason": "user page returns 404"}
+      ]
+    },
+    {
+      "name": "keybase",
+      "label": "Keybase",
+      "url": "https://keybase.io/_/api/1.0/user/lookup.json?username={handle}",
+      "rules": [
+        {"status": 200, "body_contains": "\"status\":{\"code\":0,\"name\":\"OK\"}", "verdict": "taken", "reason": "lookup returns a user"},
+        {"status": 200, "body_contains": "NOT_FOUND", "verdict": "free", "reason": "lookup returns NOT_FOUND"}
+      ]
+    }
+  ]
+}

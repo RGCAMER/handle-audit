@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "platforms": [
+    {
+      "name": "github",
+      "label": "GitHub",
+      "url": "https://github.com/{handle}",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "GitHub is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "gitlab",
+      "label": "GitLab",
+      "url": "https://gitlab.com/api/v4/users?username={handle}",
+      "rules": [
+        {
+          "status": 200,
+          "body_matches": "^\\s*\\[\\s*\\]\\s*$",
+          "verdict": "free",
+          "reason": "user search returns an empty list"
+        },
+        {
+          "status": 200,
+          "body_contains": "\"username\"",
+          "verdict": "taken",
+          "reason": "user search returns a matching account"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "GitLab is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "x",
+      "label": "X (Twitter)",
+      "url": "https://x.com/{handle}",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "X is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "youtube",
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@{handle}",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "channel page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "channel page returns 200"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "YouTube is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "instagram",
+      "label": "Instagram",
+      "url": "https://www.instagram.com/{handle}/",
+      "note": "Instagram sends signed-out requests to its login page. A redirect there is reported as unknown, never as taken.",
+      "rules": [
+        {
+          "url_contains": "/accounts/login",
+          "verdict": "unknown",
+          "reason": "login wall: Instagram redirects signed-out requests to its login page"
+        },
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        }
+      ]
+    },
+    {
+      "name": "tiktok",
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/oembed?url=https://www.tiktok.com/@{handle}",
+      "note": "Checked through TikTok's public oEmbed endpoint, which answers for a creator profile instead of a login wall.",
+      "rules": [
+        {
+          "status": 200,
+          "body_contains": "author_url",
+          "verdict": "taken",
+          "reason": "oEmbed returns a creator profile"
+        },
+        {
+          "status": [
+            400,
+            404
+          ],
+          "verdict": "free",
+          "reason": "oEmbed returns no profile for this name (HTTP {status})"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "TikTok is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "facebook",
+      "label": "Facebook",
+      "url": "https://www.facebook.com/{handle}",
+      "note": "Facebook sends signed-out requests to its login page. A redirect there is reported as unknown.",
+      "rules": [
+        {
+          "url_contains": "/login",
+          "verdict": "unknown",
+          "reason": "login wall: Facebook redirects signed-out requests to its login page"
+        },
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "page returns 200"
+        }
+      ]
+    },
+    {
+      "name": "threads",
+      "label": "Threads",
+      "url": "https://www.threads.net/@{handle}",
+      "note": "Threads redirects signed-out requests to a login page; that redirect is reported as unknown.",
+      "rules": [
+        {
+          "url_contains": "/login",
+          "verdict": "unknown",
+          "reason": "login wall: Threads redirects signed-out requests to its login page"
+        },
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        }
+      ]
+    },
+    {
+      "name": "telegram",
+      "label": "Telegram",
+      "url": "https://t.me/{handle}",
+      "note": "t.me serves one generic page for every username, so it cannot tell a taken name from a free one. Always unknown unless t.me returns 404.",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "t.me returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "unknown",
+          "reason": "t.me serves the same page for every username, so taken and free look identical"
+        }
+      ]
+    },
+    {
+      "name": "reddit",
+      "label": "Reddit",
+      "url": "https://www.reddit.com/user/{handle}/about.json",
+      "note": "Reddit answers automated requests with 403 from most networks; that is reported as unknown, not free.",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "user endpoint returns 404"
+        },
+        {
+          "status": 200,
+          "body_contains": "\"name\"",
+          "verdict": "taken",
+          "reason": "user endpoint returns a profile"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "Reddit refuses automated requests (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "pinterest",
+      "label": "Pinterest",
+      "url": "https://www.pinterest.com/{handle}/",
+      "rules": [
+        {
+          "body_contains": "User not found",
+          "verdict": "free",
+          "reason": "Pinterest answers with \"User not found\""
+        },
+        {
+          "body_contains": " - Profile | Pinterest",
+          "verdict": "taken",
+          "reason": "page title carries the profile name"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "Pinterest is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "twitch",
+      "label": "Twitch",
+      "url": "https://www.twitch.tv/{handle}",
+      "note": "Twitch renders profiles in the browser; a page without the channel name in its title is reported as unknown.",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "channel page returns 404"
+        },
+        {
+          "body_matches": "<title>[^<]+ - Twitch</title>",
+          "verdict": "taken",
+          "reason": "page title carries the channel name"
+        },
+        {
+          "status": 200,
+          "verdict": "unknown",
+          "reason": "the page loads without a channel name in its title (Twitch renders profiles in the browser)"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "Twitch is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "medium",
+      "label": "Medium",
+      "url": "https://medium.com/feed/@{handle}",
+      "note": "Medium blocks its profile pages for automated requests; the public RSS feed answers instead.",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile feed returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile feed returns 200"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "Medium is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "devto",
+      "label": "DEV Community",
+      "url": "https://dev.to/{handle}",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        },
+        {
+          "status": [
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "DEV is rate limiting this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "npm",
+      "label": "npm",
+      "url": "https://registry.npmjs.org/-/v1/search?text=maintainer:{handle}&size=1",
+      "note": "npm has no public user lookup any more. A name is taken only when a published package lists it as a maintainer; otherwise it stays unknown.",
+      "rules": [
+        {
+          "status": 200,
+          "body_matches": "\"total\"\\s*:\\s*[1-9]",
+          "verdict": "taken",
+          "reason": "a published package lists this name as a maintainer"
+        },
+        {
+          "status": 200,
+          "body_matches": "\"total\"\\s*:\\s*0",
+          "verdict": "unknown",
+          "reason": "no published packages; npm exposes no public user lookup"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "npm is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "pypi",
+      "label": "PyPI",
+      "url": "https://pypi.org/user/{handle}/",
+      "note": "PyPI answers automated requests with a bot challenge page; that is reported as unknown.",
+      "rules": [
+        {
+          "body_contains": "Client Challenge",
+          "verdict": "unknown",
+          "reason": "PyPI serves a bot challenge to automated requests"
+        },
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "user page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "user page returns 200"
+        }
+      ]
+    },
+    {
+      "name": "soundcloud",
+      "label": "SoundCloud",
+      "url": "https://soundcloud.com/{handle}",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "SoundCloud is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "tumblr",
+      "label": "Tumblr",
+      "url": "https://www.tumblr.com/{handle}",
+      "note": "Tumblr's per-blog subdomains drop the connection for some networks; the www.tumblr.com profile page answers normally.",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        }
+      ]
+    },
+    {
+      "name": "behance",
+      "label": "Behance",
+      "url": "https://www.behance.net/{handle}",
+      "note": "Behance refuses most automated requests with 403; that is reported as unknown.",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "Behance refuses automated requests (HTTP {status})"
+        }
+      ]
+    },
+    {
+      "name": "dribbble",
+      "label": "Dribbble",
+      "url": "https://dribbble.com/{handle}",
+      "rules": [
+        {
+          "status": 404,
+          "verdict": "free",
+          "reason": "profile page returns 404"
+        },
+        {
+          "status": 200,
+          "verdict": "taken",
+          "reason": "profile page returns 200"
+        },
+        {
+          "status": [
+            403,
+            429
+          ],
+          "verdict": "unknown",
+          "reason": "Dribbble is rate limiting or blocking this request (HTTP {status})"
+        }
+      ]
+    }
+  ]
+}

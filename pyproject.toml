@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rgc-handle-audit"
+version = "0.1.0"
+description = "Check one username across 20 platforms and see where it is taken, free, or unknown."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Amer Omar", email = "amer@teamtox.com" }]
+keywords = ["username", "handle", "availability", "brand", "brand-protection", "cli", "osint"]
+classifiers = [
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Internet",
+    "Topic :: Security",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/RGCAMER/handle-audit"
+Issues = "https://github.com/RGCAMER/handle-audit/issues"
+
+[project.scripts]
+handle-audit = "handle_audit.cli:main"
+
+[tool.setuptools]
+packages = ["handle_audit"]
+
+[tool.setuptools.package-data]
+handle_audit = ["platforms.json"]
